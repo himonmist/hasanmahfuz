@@ -49,6 +49,14 @@ describe(".htaccess", () => {
     expect(h).toMatch(/\\\.\(\?!well-known\)/);
     expect(h).toMatch(/map\|md\|ts\|tsx/);
   });
+  it("blocks leftover archives, backups and stray pages but serves the site", () => {
+    const rules = [...h.matchAll(/^\s*RewriteRule (\S+) - \[F,L(,NC)?\]/gm)].map((m) => new RegExp(m[1].replace(/\\\\/g, "\\"), m[2] ? "i" : ""));
+    const blocked = (path: string) => rules.some((r) => r.test(path));
+    for (const p of ["hasanmahfuz-site.zip", "hasanmahfuz-update.ZIP", "backup.tar.gz", "site.7z", "a.rar", "index-old.html", "old/about.htm", "src/main.tsx", ".env"])
+      expect(blocked(p), p).toBe(true);
+    for (const p of ["", "index.html", "assets/index-X1.js", "assets/index-X1.css", "gallery/a-640.webp", "images/a.jpg", ".well-known/security.txt", "robots.txt", "sitemap.xml", "favicon.svg"])
+      expect(blocked(p), p).toBe(false);
+  });
   it("only allows read methods", () => expect(h).toMatch(/GET\|HEAD\|OPTIONS/));
   it("emits every security header", () => {
     for (const k of Object.keys(securityHeaders)) expect(h).toContain(`Header always set ${k}`);

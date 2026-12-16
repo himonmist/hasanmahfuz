@@ -56,7 +56,8 @@ AddDefaultCharset UTF-8
 
   # Hide dotfiles (except .well-known), source files, maps and backups
   RewriteRule (^|/)\\.(?!well-known) - [F,L]
-  RewriteRule \\.(map|md|ts|tsx|mjs|log|sql|bak|old|orig|swp|env|ini|sh|lock|yml|yaml)$ - [F,L,NC]
+  RewriteRule \\.(map|md|ts|tsx|mjs|log|sql|bak|old|orig|swp|env|ini|sh|lock|yml|yaml|zip|tar|gz|tgz|7z|rar)$ - [F,L,NC]
+  RewriteRule ^(?!index\\.html$).*\\.html?$ - [F,L,NC]
   RewriteRule ^(node_modules|src|scripts|legacy|assets-src|gallery-src|e2e)(/|$) - [F,L,NC]
 </IfModule>
 
