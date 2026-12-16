@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   profile, navItems, experience, projects, trainings, gallery,
-  skillGroups, education, certifications, academy, galleryCategories,
+  skillGroups, education, certifications, academy, galleryCategories, literacyMeter,
 } from "./portfolio";
 import { isSafeUrl } from "../lib/security";
 
@@ -34,10 +34,20 @@ describe("Mahfuz Academy", () => {
     for (const u of urls) expect(u.startsWith("https://www.mahfuzacademy.site")).toBe(true);
   });
   it("describes the 4-step learning model", () => expect(academy.steps).toHaveLength(4));
+  it("links to the Mahfuz Academy blog", () => {
+    expect(academy.links).toContainEqual({ label: "Blog", url: "https://www.mahfuzacademy.site/blog" });
+  });
+});
+
+describe("AI Literacy Meter", () => {
+  it("points at the meter on its own https subdomain", () => {
+    expect(literacyMeter.url).toBe("https://ai-literacy-meter.hasanmahfuz.site/");
+    expect(literacyMeter.label).toMatch(/ai literacy/i);
+  });
 });
 
 describe("links", () => {
-  const all = collectUrls({ profile, navItems, experience, projects, trainings, gallery, academy });
+  const all = collectUrls({ profile, navItems, experience, projects, trainings, gallery, academy, literacyMeter });
   it("finds links to check", () => expect(all.length).toBeGreaterThan(100));
   it.each(all.map((u) => [u]))("%s is a safe url", (u) => expect(isSafeUrl(u)).toBe(true));
 });

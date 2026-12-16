@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { academy, certifications, education, profile, skillGroups, stats } from "../data/portfolio";
+import { academy, literacyMeter, certifications, education, profile, skillGroups, stats } from "../data/portfolio";
 import { CountUp, EpisodeHeader, Icon, SafeLink, Tilt, type IconName } from "./fx";
 
 export function Academy() {
@@ -53,6 +53,10 @@ export function Academy() {
               Visit Mahfuz Academy <Icon name="external" className="h-4 w-4" />
             </SafeLink>
             <SafeLink href={academy.join} className="btn btn-ghost">Join free</SafeLink>
+            <SafeLink href={literacyMeter.url} className="btn btn-ghost !border-red/50 hover:!border-red">
+              <Icon name="gauge" className="h-4 w-4 text-red" /> {literacyMeter.label}
+              <span className="rounded-full bg-red/15 px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wider text-red">Free</span>
+            </SafeLink>
             <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-soft sm:ml-4">
               {academy.links.map((l) => (
                 <li key={l.url}>

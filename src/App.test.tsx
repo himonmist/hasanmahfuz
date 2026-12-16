@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { render, screen, within, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "./App";
-import { navItems, profile, gallery, trainings, academy } from "./data/portfolio";
+import { navItems, profile, gallery, trainings, academy, literacyMeter } from "./data/portfolio";
 
 async function enterSite() {
   const user = userEvent.setup();
@@ -56,6 +56,17 @@ describe("Site", () => {
       expect(l).toHaveAttribute("rel", "noopener noreferrer");
       expect(l).toHaveAttribute("target", "_blank");
     }
+  });
+
+  it("offers the AI Literacy Meter and the academy blog", async () => {
+    await enterSite();
+    const meter = screen.getAllByRole("link", { name: /ai literacy/i });
+    expect(meter.length).toBeGreaterThan(0);
+    for (const l of meter) {
+      expect(l).toHaveAttribute("href", literacyMeter.url);
+      expect(l).toHaveAttribute("rel", "noopener noreferrer");
+    }
+    expect(screen.getByRole("link", { name: /^blog$/i })).toHaveAttribute("href", "https://www.mahfuzacademy.site/blog");
   });
 
   it("every external link is protected with noopener noreferrer", async () => {

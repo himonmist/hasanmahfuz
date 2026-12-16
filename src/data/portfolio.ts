@@ -249,8 +249,14 @@ export const academy = {
     { label: "eBooks", url: "https://www.mahfuzacademy.site/store?kind=ebook" },
     { label: "Verify a certificate", url: "https://www.mahfuzacademy.site/verify" },
     { label: "Corporate training", url: "https://www.mahfuzacademy.site/contact?topic=corporate" },
+    { label: "Blog", url: "https://www.mahfuzacademy.site/blog" },
   ],
   join: "https://www.mahfuzacademy.site/register",
+};
+
+export const literacyMeter = {
+  label: "Test your AI literacy",
+  url: "https://ai-literacy-meter.hasanmahfuz.site/",
 };
 
 export const galleryCategories = ["training", "achievement", "events", "projects"] as const;

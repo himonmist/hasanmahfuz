@@ -138,7 +138,7 @@ export function EpisodeHeader({ episode, kicker, title, sub }: { episode: string
   );
 }
 
-type IconName = "whatsapp" | "play" | "calendar" | "mail" | "phone" | "linkedin" | "github" | "arrow" | "external" | "close" | "left" | "right" | "pin" | "arch" | "ai" | "saas" | "train" | "menu" | "spark" | "cap" | "award";
+type IconName = "whatsapp" | "play" | "calendar" | "mail" | "phone" | "linkedin" | "github" | "arrow" | "external" | "close" | "left" | "right" | "pin" | "arch" | "ai" | "saas" | "train" | "menu" | "spark" | "cap" | "award" | "gauge";
 
 const paths: Record<IconName, ReactNode> = {
   whatsapp: <><path d="M3.5 20.5l1.3-4.6A8.5 8.5 0 1 1 8.2 19.3z" /><path d="M9 8.5c0 3.3 3.2 6.5 6.5 6.5l1-1.6-2-1-1 .9a5 5 0 0 1-2.8-2.8l.9-1-1-2z" /></>,
@@ -161,6 +161,7 @@ const paths: Record<IconName, ReactNode> = {
   menu: <path d="M4 7h16M4 12h16M4 17h10" />,
   spark: <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" />,
   cap: <><path d="m2 9 10-5 10 5-10 5z" /><path d="M6 11v5c3 2.5 9 2.5 12 0v-5" /></>,
+  gauge: <><path d="M3.5 17a8.5 8.5 0 1 1 17 0" /><path d="m12 17 4-5" /><circle cx="12" cy="17" r="1.2" fill="currentColor" /></>,
   award: <><circle cx="12" cy="9" r="6" /><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8" /></>,
 };
 
