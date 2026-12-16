@@ -153,7 +153,10 @@ export interface Training {
   cover?: string;
 }
 
-const img = (f: string) => `/images/${f}`;
+type ManifestEntry = { thumb: string; full: string; ratio: number };
+const optimized = manifest as Record<string, ManifestEntry>;
+/** Optimized WebP thumbnail for a server photo when available, else the original. */
+const img = (f: string) => optimized[`/images/${f}`]?.thumb ?? `/images/${f}`;
 
 export const trainings: Training[] = [
   { badge: "SmartDoc AI", title: "AI Training Program for Doctors", org: "Bangladesh Society of Medicine & Aristo Pharma", when: "20 Aug 2026", detail: "1 day · 65+ doctors from BSM", sector: "Medical", cover: "/assets/smartdoc-2-800.webp" },
@@ -227,13 +230,28 @@ export const certifications = [
 export const academy = {
   name: "Mahfuz Academy",
   url: "https://www.mahfuzacademy.site",
-  headline: "Learn AI the way 1,500+ professionals already have.",
-  text: "Mahfuz Academy brings the same hands-on AI programs delivered to doctors, government officers, pharma teams and engineers to everyone — practical, job-ready and taught by MD Hasan Mahfuz.",
-  pillars: [
-    { title: "AI for Professionals", text: "Prompting, automation and AI workflows you can use the next morning." },
-    { title: "Domain Programs", text: "Medical, pharma, government and NGO tracks built from real deliveries." },
-    { title: "Leadership & Agile", text: "AI-powered leadership, project management and agile delivery." },
+  kicker: "Bangladesh's practical AI & tech academy",
+  headline: "Learn AI that works at your desk tomorrow.",
+  text: "Hands-on programs by MD Hasan Mahfuz — online, in-person or blended. Learn by doing, with daily assignments, proctored quizzes and QR-verifiable certificates.",
+  steps: [
+    { title: "Register & enroll", text: "Join free courses instantly or pay securely with bKash, Nagad, Rocket or card." },
+    { title: "Learn day by day", text: "Videos, PDFs and live or in-person sessions unlock as each day's module opens." },
+    { title: "Practice & prove it", text: "Daily assignments marked by the trainer and proctored quizzes." },
+    { title: "Get certified", text: "Pass the final quiz to earn a QR-verifiable certificate." },
   ],
+  course: {
+    title: "AI-Driven Freelancers",
+    text: "Build a freelancing career with AI: find your niche, win clients and deliver quality work.",
+    meta: ["In-person", "2 months", "Starts 7 Dec 2026", "Beginner", "Free"],
+    url: "https://www.mahfuzacademy.site/courses/ai-driven-freelancers",
+  },
+  links: [
+    { label: "All courses", url: "https://www.mahfuzacademy.site/courses" },
+    { label: "eBooks", url: "https://www.mahfuzacademy.site/store?kind=ebook" },
+    { label: "Verify a certificate", url: "https://www.mahfuzacademy.site/verify" },
+    { label: "Corporate training", url: "https://www.mahfuzacademy.site/contact?topic=corporate" },
+  ],
+  join: "https://www.mahfuzacademy.site/register",
 };
 
 export const galleryCategories = ["training", "achievement", "events", "projects"] as const;
@@ -254,8 +272,6 @@ const extra: { src: string; category: GalleryCategory; caption: string }[] = [2,
   caption: "SmartDoc AI — AI Training for Doctors, Bangladesh Society of Medicine & Aristo Pharma (20 August 2026)",
 }));
 
-type ManifestEntry = { thumb: string; full: string; ratio: number };
-const optimized = manifest as Record<string, ManifestEntry>;
 
 export const gallery: GalleryItem[] = [...extra, ...(galleryRaw as { src: string; category: string; caption: string }[])].map((g) => {
   const opt = optimized[g.src.replace(/^\//, "")] ?? optimized[g.src];

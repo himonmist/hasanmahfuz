@@ -9,7 +9,7 @@ function collectUrls(value: unknown, out: string[] = []): string[] {
   if (Array.isArray(value)) value.forEach((v) => collectUrls(v, out));
   else if (value && typeof value === "object") {
     for (const [k, v] of Object.entries(value)) {
-      if (typeof v === "string" && /^(url|href|link|src|thumb|full|calendly|email|phone)$/i.test(k)) out.push(v);
+      if (typeof v === "string" && /^(url|href|link|src|thumb|full|calendly|email|phone|join)$/i.test(k)) out.push(v);
       else collectUrls(v, out);
     }
   }
@@ -25,6 +25,15 @@ describe("profile", () => {
     expect(academy.url).toBe("https://www.mahfuzacademy.site");
     expect(profile.calendly).toMatch(/^https:\/\/calendly\.com\/[\w-]+$/);
   });
+});
+
+describe("Mahfuz Academy", () => {
+  it("only links into mahfuzacademy.site", () => {
+    const urls = collectUrls(academy);
+    expect(urls.length).toBeGreaterThanOrEqual(7);
+    for (const u of urls) expect(u.startsWith("https://www.mahfuzacademy.site")).toBe(true);
+  });
+  it("describes the 4-step learning model", () => expect(academy.steps).toHaveLength(4));
 });
 
 describe("links", () => {

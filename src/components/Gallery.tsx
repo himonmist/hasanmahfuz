@@ -36,7 +36,7 @@ export default function Gallery() {
           {list.slice(0, shown).map((g, i) => (
             <li key={g.src} className="break-inside-avoid">
               <button type="button" data-testid="gallery-item" onClick={() => setOpen(i)} className="group relative block w-full overflow-hidden rounded-xl bg-ink-3 text-left" aria-label={`Open photo: ${g.caption}`}>
-                <SafeImg src={g.thumb} alt={g.caption} loading="lazy" className="w-full h-auto min-h-32 object-cover transition-transform duration-700 group-hover:scale-105" />
+                <SafeImg src={g.thumb} alt={g.caption} loading="lazy" style={{ aspectRatio: g.ratio }} className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" />
                 <span className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-ink/95 via-ink/10 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                   <span className="eyebrow text-red text-[0.6rem]">{g.category}</span>
                   <span className="mt-1 text-sm leading-snug line-clamp-3">{g.caption}</span>

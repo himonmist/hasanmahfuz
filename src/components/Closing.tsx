@@ -13,25 +13,53 @@ export function Academy() {
             <span className="inline-block h-px w-10 bg-red" aria-hidden="true" />
             Episode 06 · Spin-off
           </p>
-          <p className="mt-6 eyebrow text-soft">A {academy.name} Original</p>
-          <h2 className="display mt-3 max-w-4xl text-[clamp(3rem,7vw,6.5rem)]">{academy.headline}</h2>
+          <p className="mt-6 eyebrow text-soft">{academy.name} · {academy.kicker}</p>
+          <h2 className="display mt-3 max-w-4xl text-[clamp(3rem,7vw,6.5rem)]">
+            Learn AI that works <span className="text-red">at your desk tomorrow.</span>
+          </h2>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-soft">{academy.text}</p>
-          <ul className="mt-12 grid gap-4 md:grid-cols-3 [perspective:1000px]">
-            {academy.pillars.map((p, i) => (
-              <li key={p.title}>
-                <Tilt className="card h-full p-6 bg-ink/40 backdrop-blur" max={8}>
-                  <span className="display text-4xl text-red">0{i + 1}</span>
-                  <h3 className="pop mt-3 text-lg font-semibold">{p.title}</h3>
-                  <p className="mt-2 text-sm text-soft">{p.text}</p>
-                </Tilt>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-12 flex flex-wrap items-center gap-4">
+
+          <div className="relative mt-12 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+            <ol className="grid gap-4 sm:grid-cols-2 [perspective:1000px]">
+              {academy.steps.map((p, i) => (
+                <li key={p.title}>
+                  <Tilt className="card h-full p-6 bg-ink/40 backdrop-blur" max={8}>
+                    <span className="display text-4xl text-red">0{i + 1}</span>
+                    <h3 className="pop mt-3 text-lg font-semibold">{p.title}</h3>
+                    <p className="mt-2 text-sm text-soft">{p.text}</p>
+                  </Tilt>
+                </li>
+              ))}
+            </ol>
+            <article className="card relative flex flex-col overflow-hidden p-7 bg-ink/60 backdrop-blur">
+              <p className="eyebrow text-red flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-red animate-[pulse-dot_1.6s_ease-in-out_infinite]" aria-hidden="true" /> Enrolling now
+              </p>
+              <h3 className="display mt-4 text-5xl">{academy.course.title}</h3>
+              <p className="mt-3 text-soft">{academy.course.text}</p>
+              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Course details">
+                {academy.course.meta.map((m) => (
+                  <li key={m} className={`chip ${m === "Free" ? "!border-red !text-red" : ""}`}>{m}</li>
+                ))}
+              </ul>
+              <SafeLink href={academy.course.url} className="btn btn-primary mt-auto self-start !mt-8">
+                View the course <Icon name="arrow" className="h-4 w-4" />
+              </SafeLink>
+            </article>
+          </div>
+
+          <div className="relative mt-12 flex flex-wrap items-center gap-3">
             <SafeLink href={academy.url} className="btn btn-red text-base !px-7 !py-4">
               Visit Mahfuz Academy <Icon name="external" className="h-4 w-4" />
             </SafeLink>
-            <span className="text-sm text-muted">www.mahfuzacademy.site</span>
+            <SafeLink href={academy.join} className="btn btn-ghost">Join free</SafeLink>
+            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-soft sm:ml-4">
+              {academy.links.map((l) => (
+                <li key={l.url}>
+                  <SafeLink href={l.url} className="hover:text-cream underline-offset-4 hover:underline">{l.label}</SafeLink>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
