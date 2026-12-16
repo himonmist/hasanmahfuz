@@ -19,8 +19,7 @@ export const profile = {
   emailLabel: "hasan.mahfuz@linkvisionsoft.com",
   phone: "tel:+8801847347832",
   phoneLabel: "+880 1847 347832",
-  phoneAlt: "tel:+8801716510858",
-  phoneAltLabel: "+880 1716 510 858",
+  whatsapp: "https://wa.me/8801847347832",
   linkedin: "https://linkedin.com/in/md-hasan-mahfuz-2805a729/",
   github: "https://github.com/himonmist",
   calendly: "https://calendly.com/himonmist",
@@ -134,11 +133,11 @@ export interface Project {
 
 export const projects: Project[] = [
   { no: "01", title: "Robi HR4U Portal", client: "Robi Axiata Limited", text: "Comprehensive HR management portal handling employee self-service, payroll, attendance, and workforce planning for one of Bangladesh's largest telecom companies.", stack: ["ASP.NET", "Oracle DB", "API Integration"] },
-  { no: "02", title: "Robi Career Portal", client: "Robi Axiata Limited", text: "End-to-end digital recruitment platform for managing job postings, applicant tracking, and candidate evaluation pipelines at enterprise scale.", stack: ["Web App", "SQL Server", "REST API"] },
+  { no: "02", title: "Robi Career Portal", client: "Robi Axiata Limited", text: "End-to-end digital recruitment platform for managing job postings, applicant tracking, and candidate evaluation pipelines at enterprise scale.", stack: ["Web App", "SQL Server", "REST API"], url: "https://www.robicareer.com" },
   { no: "03", title: "Info360 Application", client: "Robi Axiata Limited", text: "360-degree information management and analytics platform providing real-time business intelligence dashboards for operational decision-making.", stack: ["BI Dashboard", "Data Analytics", "Mobile App"] },
   { no: "04", title: "Binge TV Streaming", client: "Robi Axiata — binge.buzz", text: "OTT video streaming platform delivering on-demand and live content to Robi subscribers across Bangladesh with scalable video delivery infrastructure.", stack: ["Streaming", "CDN", "Mobile Apps"], url: "https://binge.buzz" },
   { no: "05", title: "Robi eLearning Platform", client: "Robi Axiata Limited", text: "Corporate learning management system (LMS) for employee training, course management, assessments, and certification tracking at telecom scale.", stack: ["LMS", "Web + Mobile", "SCORM"] },
-  { no: "06", title: "Digital Onboarding System", client: "Robi Axiata — rightstart.robi.com.bd", text: "Digital SIM registration and customer onboarding web application and mobile app enabling paperless subscriber acquisition and KYC verification.", stack: ["KYC", "Mobile App", "Biometrics API"], url: "https://rightstart.robi.com.bd" },
+  { no: "06", title: "Digital Onboarding System", client: "Robi Axiata Limited", text: "Digital SIM registration and customer onboarding web application and mobile app enabling paperless subscriber acquisition and KYC verification.", stack: ["KYC", "Mobile App", "Biometrics API"] },
 ];
 
 export type TrainingSector = "Medical" | "Government" | "Corporate" | "Academic" | "Mentorship";

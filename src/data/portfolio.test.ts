@@ -42,6 +42,18 @@ describe("links", () => {
   it.each(all.map((u) => [u]))("%s is a safe url", (u) => expect(isSafeUrl(u)).toBe(true));
 });
 
+describe("contact details", () => {
+  it("uses one phone number and a WhatsApp chat link", () => {
+    expect(profile.phone).toBe("tel:+8801847347832");
+    expect(profile.whatsapp).toBe("https://wa.me/8801847347832");
+    expect(JSON.stringify(profile)).not.toContain("1716");
+  });
+  it("links only confirmed public project sites", () => {
+    const linked = Object.fromEntries(projects.filter((p) => p.url).map((p) => [p.title, p.url]));
+    expect(linked).toEqual({ "Binge TV Streaming": "https://binge.buzz", "Robi Career Portal": "https://www.robicareer.com" });
+  });
+});
+
 describe("navigation", () => {
   it("has unique section ids covering the requested menu", () => {
     const ids = navItems.map((n) => n.id);

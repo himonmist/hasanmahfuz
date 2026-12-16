@@ -8,7 +8,7 @@ import Hero from "./components/Hero";
 import { About, Experience, Projects } from "./components/Story";
 import Training from "./components/Training";
 import Gallery from "./components/Gallery";
-import { Academy, Contact, Credentials, Footer } from "./components/Closing";
+import { Academy, Contact, Credentials, Footer, WhatsAppButton } from "./components/Closing";
 import { prefersReducedMotion } from "./hooks/useReducedMotion";
 
 const INTRO_KEY = "hm-intro-seen";
@@ -57,17 +57,39 @@ export default function App() {
     };
     document.addEventListener("click", onClick);
 
-    const triggers = ScrollTrigger.batch("[data-reveal]", {
-      start: "top 88%",
-      once: true,
-      onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, overwrite: true }),
-    });
-    // safety net: never leave content hidden if a trigger misses
+    // Reveal anything that is on screen or already scrolled past. Layout-independent, so
+    // anchor jumps and late-loading images never leave a section hidden.
+    const pending = new Set(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    let raf = 0;
+    const sweep = () => {
+      raf = 0;
+      const limit = window.innerHeight;
+      const shown = [...pending].filter((el) => el.getBoundingClientRect().top < limit);
+      if (!shown.length) return;
+      shown.forEach((el) => {
+        pending.delete(el);
+        io.unobserve(el);
+      });
+      // Content already scrolled past appears at once; only what is on screen animates,
+      // so a long jump never queues a slow stagger in front of the visible section.
+      const passed = shown.filter((el) => el.getBoundingClientRect().bottom <= 0);
+      const inView = shown.filter((el) => !passed.includes(el));
+      if (passed.length) gsap.set(passed, { opacity: 1, y: 0, overwrite: true });
+      if (inView.length)
+        gsap.to(inView, { opacity: 1, y: 0, duration: 0.9, ease: "expo.out", stagger: Math.min(0.06, 0.45 / inView.length), overwrite: true });
+    };
+    const schedule = () => { if (!raf && pending.size) raf = requestAnimationFrame(sweep); };
+    const io = new IntersectionObserver(schedule, { rootMargin: "0px" });
+    pending.forEach((el) => io.observe(el));
+    window.addEventListener("scroll", schedule, { passive: true });
+    schedule();
     const safety = window.setTimeout(() => ScrollTrigger.refresh(), 800);
 
     return () => {
       window.clearTimeout(safety);
-      triggers.forEach((t) => t.kill());
+      io.disconnect();
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", schedule);
       document.removeEventListener("click", onClick);
       gsap.ticker.remove(tick);
       lenis.destroy();
@@ -91,6 +113,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      {!intro && <WhatsAppButton />}
     </>
   );
 }

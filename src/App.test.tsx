@@ -66,6 +66,16 @@ describe("Site", () => {
     }
   });
 
+  it("offers WhatsApp contact safely", async () => {
+    await enterSite();
+    const links = screen.getAllByRole("link", { name: /whatsapp/i });
+    expect(links.length).toBeGreaterThanOrEqual(2);
+    for (const l of links) {
+      expect(l).toHaveAttribute("href", "https://wa.me/8801847347832");
+      expect(l).toHaveAttribute("rel", "noopener noreferrer");
+    }
+  });
+
   it("does not load Calendly until the visitor asks for it", async () => {
     const user = await enterSite();
     expect(document.querySelector("iframe")).toBeNull();

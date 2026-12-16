@@ -126,6 +126,7 @@ export function Contact() {
   const [calendar, setCalendar] = useState(false);
   const channels: { icon: IconName; label: string; value: string; href: string }[] = [
     { icon: "mail", label: "Email", value: profile.emailLabel, href: profile.email },
+    { icon: "whatsapp", label: "WhatsApp", value: `Chat on WhatsApp · ${profile.phoneLabel}`, href: profile.whatsapp },
     { icon: "phone", label: "Phone", value: profile.phoneLabel, href: profile.phone },
     { icon: "linkedin", label: "LinkedIn", value: "md-hasan-mahfuz", href: profile.linkedin },
     { icon: "github", label: "GitHub", value: "himonmist", href: profile.github },
@@ -213,10 +214,24 @@ export function Footer() {
           <SafeLink href={academy.url} className="hover:text-cream">Mahfuz Academy</SafeLink>
           <SafeLink href={profile.linkedin} className="hover:text-cream">LinkedIn</SafeLink>
           <SafeLink href={profile.github} className="hover:text-cream">GitHub</SafeLink>
+          <SafeLink href={profile.whatsapp} className="hover:text-cream">WhatsApp</SafeLink>
           <SafeLink href={profile.email} className="hover:text-cream">Email</SafeLink>
           <a href="#hero" className="hover:text-cream">Back to top ↑</a>
         </nav>
       </div>
     </footer>
+  );
+}
+
+/** Always-available WhatsApp shortcut. */
+export function WhatsAppButton() {
+  return (
+    <SafeLink
+      href={profile.whatsapp}
+      aria-label="Chat with MD Hasan Mahfuz on WhatsApp"
+      className="fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_-5px_rgb(37_211_102/0.6)] transition-transform hover:scale-110"
+    >
+      <Icon name="whatsapp" className="h-7 w-7" />
+    </SafeLink>
   );
 }

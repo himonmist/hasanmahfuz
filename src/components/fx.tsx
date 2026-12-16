@@ -138,9 +138,10 @@ export function EpisodeHeader({ episode, kicker, title, sub }: { episode: string
   );
 }
 
-type IconName = "play" | "calendar" | "mail" | "phone" | "linkedin" | "github" | "arrow" | "external" | "close" | "left" | "right" | "pin" | "arch" | "ai" | "saas" | "train" | "menu" | "spark" | "cap" | "award";
+type IconName = "whatsapp" | "play" | "calendar" | "mail" | "phone" | "linkedin" | "github" | "arrow" | "external" | "close" | "left" | "right" | "pin" | "arch" | "ai" | "saas" | "train" | "menu" | "spark" | "cap" | "award";
 
 const paths: Record<IconName, ReactNode> = {
+  whatsapp: <><path d="M3.5 20.5l1.3-4.6A8.5 8.5 0 1 1 8.2 19.3z" /><path d="M9 8.5c0 3.3 3.2 6.5 6.5 6.5l1-1.6-2-1-1 .9a5 5 0 0 1-2.8-2.8l.9-1-1-2z" /></>,
   play: <path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none" />,
   calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></>,
   mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>,

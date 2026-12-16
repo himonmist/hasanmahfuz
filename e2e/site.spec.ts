@@ -116,3 +116,24 @@ test("3D globe renders when motion is allowed", async ({ page }) => {
   await enter(page);
   await expect(page.locator("#hero canvas")).toHaveCount(1, { timeout: 10_000 });
 });
+
+test("content reveals even after an instant jump to the bottom", async ({ page }) => {
+  await enter(page);
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(300);
+  await page.evaluate(() => { const e = document.querySelector("#contact")!; window.scrollTo(0, e.getBoundingClientRect().top + scrollY + 400); });
+  const reveals = page.locator("#contact [data-reveal]");
+  await expect(reveals.first()).toHaveCSS("opacity", "1", { timeout: 4000 });
+  await expect(reveals.last()).toHaveCSS("opacity", "1", { timeout: 4000 });
+});
+
+test("a section opened straight from the intro is fully visible within 2.5s", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => document.querySelector("#contact")!.scrollIntoView());
+  await page.getByRole("button", { name: /skip intro/i }).click();
+  await page.waitForTimeout(2500);
+  const ops = await page.locator("#contact [data-reveal]").evaluateAll((els) =>
+    els.filter((e) => e.getBoundingClientRect().top < innerHeight).map((e) => getComputedStyle(e).opacity));
+  expect(ops.length).toBeGreaterThan(0);
+  expect(ops.every((o) => o === "1")).toBe(true);
+});
