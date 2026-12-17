@@ -26,7 +26,8 @@ jobs:
           node-version: 22
           cache: npm
       - name: PHP with GD/WebP is available
-        run: php -r 'exit(function_exists("imagewebp") ? 0 : 1);'
+        run: |
+          php -r 'exit(function_exists("imagewebp") ? 0 : 1);'
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Unit, PHP, build, browser and security checks
