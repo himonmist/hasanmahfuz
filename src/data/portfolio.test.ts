@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   profile, navItems, experience, projects, trainings, gallery,
-  skillGroups, education, certifications, academy, galleryCategories, literacyMeter,
+  skillGroups, about, education, certifications, academy, galleryCategories, literacyMeter,
 } from "./portfolio";
 import { isSafeUrl } from "../lib/security";
 
@@ -36,6 +36,13 @@ describe("Mahfuz Academy", () => {
   it("describes the 4-step learning model", () => expect(academy.steps).toHaveLength(4));
   it("links to the Mahfuz Academy blog", () => {
     expect(academy.links).toContainEqual({ label: "Blog", url: "https://www.mahfuzacademy.site/blog" });
+  });
+});
+
+describe("years of experience", () => {
+  it("says 20+ everywhere, never 18+", () => {
+    expect(JSON.stringify(about)).not.toMatch(/18\+/);
+    expect(about.paragraphs[0]).toContain("20+ years");
   });
 });
 

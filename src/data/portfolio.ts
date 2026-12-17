@@ -47,7 +47,7 @@ export const navItems = [
 export const about = {
   title: "Technology Leader & Innovation Catalyst",
   paragraphs: [
-    "Dynamic Chief Technology Officer with 18+ years of experience leading enterprise-scale software platforms, SaaS product architecture, AI-enabled systems, and telecom-grade digital infrastructure.",
+    "Dynamic Chief Technology Officer with 20+ years of experience leading enterprise-scale software platforms, SaaS product architecture, AI-enabled systems, and telecom-grade digital infrastructure.",
     "Proven expertise in building high-performance engineering teams, delivering large-scale mission-critical systems, and aligning technology strategy with business growth across Telecom, ERP, HRTech, EdTech, and Digital Services sectors.",
     "Active mentor in NASA Space Apps Challenge, BHTPA (World Bank), and JICA-BASIS programs — bridging technology innovation across Bangladesh, Japan, Malaysia, and Europe.",
   ],
