@@ -1,13 +1,13 @@
 import { useMemo, useState } from "react";
-import { trainings, trainingSectors, type TrainingSector } from "../data/portfolio";
+import { trainings as builtIn, trainingSectors, type Training as Programme, type TrainingSector } from "../data/portfolio";
 import { EpisodeHeader, Icon, SafeImg, Tilt } from "./fx";
 
 type Filter = "All" | TrainingSector;
 
-export default function Training() {
+export default function Training({ trainings = builtIn }: { trainings?: Programme[] }) {
   const [filter, setFilter] = useState<Filter>("All");
-  const list = useMemo(() => (filter === "All" ? trainings : trainings.filter((t) => t.sector === filter)), [filter]);
-  const featured = trainings[0];
+  const list = useMemo(() => (filter === "All" ? trainings : trainings.filter((t) => t.sector === filter)), [filter, trainings]);
+  const featured = builtIn[0];
   const tabs: Filter[] = ["All", ...trainingSectors];
 
   return (
@@ -50,7 +50,7 @@ export default function Training() {
 
         <ul id="training-grid" role="tabpanel" aria-label={`${filter} training programs`} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 [perspective:1400px]">
           {list.map((t) => (
-            <li key={t.badge + t.when} data-testid="training-card">
+            <li key={t.badge + t.when + t.title} data-testid="training-card">
               <Tilt className="card group h-full overflow-hidden flex flex-col" max={6}>
                 <div className="relative aspect-[16/9] overflow-hidden bg-ink-3">
                   {t.cover ? (

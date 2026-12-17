@@ -27,3 +27,6 @@ class IO {
 }
 (window as unknown as { IntersectionObserver: unknown }).IntersectionObserver = IO;
 window.scrollTo = () => {};
+
+// No admin content by default; tests that need it stub fetch themselves.
+globalThis.fetch = (async () => ({ ok: false, status: 404, json: async () => ({}) })) as unknown as typeof fetch;

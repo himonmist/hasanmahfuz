@@ -8,3 +8,5 @@ playwright-report/
 .env*
 review/
 deploy/
+.e2e-site/
+admin-private/

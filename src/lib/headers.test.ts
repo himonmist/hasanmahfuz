@@ -54,10 +54,18 @@ describe(".htaccess", () => {
     const blocked = (path: string) => rules.some((r) => r.test(path));
     for (const p of ["hasanmahfuz-site.zip", "hasanmahfuz-update.ZIP", "backup.tar.gz", "site.7z", "a.rar", "index-old.html", "old/about.htm", "src/main.tsx", ".env"])
       expect(blocked(p), p).toBe(true);
+    for (const p of ["admin/lib.php", "admin/private/config.php", "uploads/shell.php", "x.php5", "a.phtml", "b.phar", "content/x.PHP", "admin/private/ratelimit.json"])
+      expect(blocked(p), p).toBe(true);
+    for (const p of ["admin/index.php", "admin/", "admin/admin.css", "content/site.json", "uploads/0123456789abcdef-640.webp"])
+      expect(blocked(p), p).toBe(false);
     for (const p of ["", "index.html", "assets/index-X1.js", "assets/index-X1.css", "gallery/a-640.webp", "images/a.jpg", ".well-known/security.txt", "robots.txt", "sitemap.xml", "favicon.svg"])
       expect(blocked(p), p).toBe(false);
   });
-  it("only allows read methods", () => expect(h).toMatch(/GET\|HEAD\|OPTIONS/));
+  it("only allows read methods, except form posts to the admin panel", () => {
+    expect(h).toMatch(/GET\|HEAD\|OPTIONS/);
+    expect(h).toContain("RewriteCond %{REQUEST_URI} !^/admin/(index\\.php)?$");
+    expect(h).toMatch(/DirectoryIndex index\.html index\.php/);
+  });
   it("emits every security header", () => {
     for (const k of Object.keys(securityHeaders)) expect(h).toContain(`Header always set ${k}`);
   });

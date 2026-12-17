@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen, within, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "./App";
@@ -67,6 +67,21 @@ describe("Site", () => {
       expect(l).toHaveAttribute("rel", "noopener noreferrer");
     }
     expect(screen.getByRole("link", { name: /^blog$/i })).toHaveAttribute("href", "https://www.mahfuzacademy.site/blog");
+  });
+
+  it("shows programmes and photos added in the admin panel", async () => {
+    const up = (n: string, w: number) => `/uploads/${n.repeat(16)}-${w}.webp`;
+    const site = {
+      trainings: [{ badge: "PharmaMind AI", title: "AI for Pharma Sales Teams", org: "Acme Pharma", when: "10 Jan 2027", detail: "1 day · 40+ reps", sector: "Corporate", cover: up("a", 640) }],
+      gallery: [{ thumb: up("a", 640), full: up("a", 1600), ratio: 1.5, caption: "PharmaMind AI session", category: "training" }],
+    };
+    const spy = vi.spyOn(globalThis, "fetch").mockResolvedValue({ ok: true, json: async () => site } as Response);
+    await enterSite();
+    expect(await screen.findByText("AI for Pharma Sales Teams")).toBeInTheDocument();
+    expect(screen.getAllByTestId("training-card")).toHaveLength(trainings.length + 1);
+    expect(screen.getAllByTestId("training-card")[0]).toHaveTextContent("PharmaMind AI");
+    expect(screen.getAllByTestId("gallery-item")[0]).toHaveAccessibleName(/PharmaMind AI session/);
+    spy.mockRestore();
   });
 
   it("every external link is protected with noopener noreferrer", async () => {

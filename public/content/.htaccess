@@ -1,0 +1,8 @@
+# Content written by the admin panel: JSON only, always revalidated
+<FilesMatch "^(?!site\.json$).+$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header always set Cache-Control "no-cache"
+  Header always set Content-Security-Policy "default-src 'none'; sandbox"
+</IfModule>

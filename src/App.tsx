@@ -10,10 +10,22 @@ import Training from "./components/Training";
 import Gallery from "./components/Gallery";
 import { Academy, Contact, Credentials, Footer, WhatsAppButton } from "./components/Closing";
 import { prefersReducedMotion } from "./hooks/useReducedMotion";
+import { gallery as builtInGallery, trainings as builtInTrainings } from "./data/portfolio";
+import { loadCustomContent, mergeContent, type CustomContent } from "./lib/customContent";
 
 const INTRO_KEY = "hm-intro-seen";
 
+const BUILT_IN: CustomContent = { trainings: builtInTrainings, gallery: builtInGallery };
+
 export default function App() {
+  const [content, setContent] = useState<CustomContent>(BUILT_IN);
+  useEffect(() => {
+    let live = true;
+    loadCustomContent().then((custom) => {
+      if (live && (custom.trainings.length || custom.gallery.length)) setContent(mergeContent(custom, builtInTrainings, builtInGallery));
+    });
+    return () => { live = false; };
+  }, []);
   const [intro, setIntro] = useState(() => {
     try {
       return sessionStorage.getItem(INTRO_KEY) !== "1";
@@ -106,8 +118,8 @@ export default function App() {
         <About />
         <Experience />
         <Projects />
-        <Training />
-        <Gallery />
+        <Training trainings={content.trainings} />
+        <Gallery gallery={content.gallery} />
         <Academy />
         <Credentials />
         <Contact />

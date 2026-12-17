@@ -44,3 +44,20 @@ Add a training: append to `trainings`. Add a photo: upload it to `public_html/im
 
 `.htaccess` is generated from `security-headers.mjs` (CSP, HSTS, X-Frame-Options, HTTPS
 redirect, directory listing off, dotfiles/sources blocked, only GET/HEAD/OPTIONS).
+
+## Admin panel (hasanmahfuz.site/admin)
+
+Add training programmes and gallery photos without touching code. Everything you add
+goes to `content/site.json` and `uploads/` on the server; the site reads them on load
+and shows them first, in **All training programs** and in the **Gallery**.
+
+- PHP 8.1+ with GD (WebP) — standard on Hostinger. No database.
+- Login file: `admin/private/config.php`, created with
+  `php scripts/admin-setup.php admin-private/config.php <username>` (prints a one-time password;
+  the owner must replace it at first login). It is **not** part of `dist/`, so redeploys never reset it.
+- Redeploys never include `content/site.json` or `uploads/`, so added content survives updates.
+- Security: bcrypt password, 5-attempt lock-out for 15 min, Strict session cookie scoped to `/admin/`,
+  30-minute idle logout, CSRF token on every form, no JavaScript and a strict CSP on admin pages,
+  photos decoded and re-encoded to WebP (originals and metadata discarded), only `admin/index.php`
+  may run as PHP, uploads folder serves `.webp` only.
+- Tests: `npm run test:php` (core) and the `admin` Playwright project (full browser flow on `php -S`).

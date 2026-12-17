@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { gallery, galleryCategories, type GalleryCategory, type GalleryItem } from "../data/portfolio";
+import { gallery as builtIn, galleryCategories, type GalleryCategory, type GalleryItem } from "../data/portfolio";
 import { EpisodeHeader, Icon, SafeImg, assetUrl } from "./fx";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 
@@ -7,11 +7,11 @@ type Filter = "all" | GalleryCategory;
 const PAGE = 24;
 const label = (c: string) => c[0].toUpperCase() + c.slice(1);
 
-export default function Gallery() {
+export default function Gallery({ gallery = builtIn }: { gallery?: GalleryItem[] }) {
   const [filter, setFilter] = useState<Filter>("all");
   const [shown, setShown] = useState(PAGE);
   const [open, setOpen] = useState<number | null>(null);
-  const list = useMemo(() => (filter === "all" ? gallery : gallery.filter((g) => g.category === filter)), [filter]);
+  const list = useMemo(() => (filter === "all" ? gallery : gallery.filter((g) => g.category === filter)), [filter, gallery]);
 
   useEffect(() => setShown(PAGE), [filter]);
 

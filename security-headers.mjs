@@ -39,14 +39,15 @@ export function htaccess(host = "hasanmahfuz.site") {
 
 ServerSignature Off
 Options -Indexes -MultiViews
-DirectoryIndex index.html
+DirectoryIndex index.html index.php
 AddDefaultCharset UTF-8
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Only read methods on a static site (blocks TRACE, PUT, DELETE, POST probes)
+  # Only read methods (blocks TRACE, PUT, DELETE, POST probes); the admin panel alone accepts form posts
   RewriteCond %{REQUEST_METHOD} !^(GET|HEAD|OPTIONS)$
+  RewriteCond %{REQUEST_URI} !^/admin/(index\\.php)?$
   RewriteRule .* - [R=405,L]
 
   # Force HTTPS + canonical host (www -> apex)
@@ -58,7 +59,9 @@ AddDefaultCharset UTF-8
   RewriteRule (^|/)\\.(?!well-known) - [F,L]
   RewriteRule \\.(map|md|ts|tsx|mjs|log|sql|bak|old|orig|swp|env|ini|sh|lock|yml|yaml|zip|tar|gz|tgz|7z|rar)$ - [F,L,NC]
   RewriteRule ^(?!index\\.html$).*\\.html?$ - [F,L,NC]
-  RewriteRule ^(node_modules|src|scripts|legacy|assets-src|gallery-src|e2e)(/|$) - [F,L,NC]
+  RewriteRule ^(node_modules|src|scripts|legacy|assets-src|gallery-src|e2e|server-tests|admin/private)(/|$) - [F,L,NC]
+  # The admin entry point is the only PHP that may run
+  RewriteRule ^(?!admin/index\\.php$).*\\.(php\\d*|phtml|phar)$ - [F,L,NC]
 </IfModule>
 
 <IfModule mod_headers.c>
