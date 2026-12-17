@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hasanmahfuz.site/sitemap.xml

@@ -1,0 +1,9 @@
+# Photos re-encoded by the admin panel: WebP only, never executed
+Options -Indexes -ExecCGI
+<FilesMatch "^(?![a-f0-9]{16}-(640|1600)\.webp$).+$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'none'; img-src 'self'; sandbox"
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>

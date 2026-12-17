@@ -1,0 +1,12 @@
+node_modules/
+dist/
+gallery-src/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+.env*
+review/
+deploy/
+.e2e-site/
+admin-private/

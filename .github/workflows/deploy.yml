@@ -1,0 +1,82 @@
+# Test every change; when main changes, build the site and upload it to Hostinger.
+# Needs repository secrets: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD (and optionally FTP_SERVER_DIR).
+name: Test and deploy
+
+on:
+  push:
+    branches: [main, 'claude/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || 'deploy-production' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: PHP with GD/WebP is available
+        run: |
+          php -r 'exit(function_exists("imagewebp") ? 0 : 1);'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Unit, PHP, build, browser and security checks
+        run: npm run verify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist/
+          include-hidden-files: true
+          retention-days: 7
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: production
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist/
+      - name: Never ship admin data
+        run: |
+          rm -f dist/content/site.json dist/admin/private/config.php
+          find dist/uploads -type f ! -name .htaccess -delete
+          test -f dist/index.html && test -f dist/.htaccess
+      - name: Upload changed files to Hostinger
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ secrets.FTP_SERVER_DIR || 'public_html/' }}
+          # Files the admin panel writes on the server are never touched or deleted
+          exclude: |
+            **/.git*
+            **/.git*/**
+            content/site.json
+            uploads/*.webp
+            admin/private/config.php
+            admin/private/ratelimit.json
+            admin/private/content.lock
+            admin/private/sessions/**
+            images/**
+      - name: Site answers after deploy
+        run: |
+          sleep 5
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://hasanmahfuz.site/)
+          echo "HTTP $code"; test "$code" = 200
